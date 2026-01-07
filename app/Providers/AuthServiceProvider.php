@@ -26,10 +26,10 @@ class AuthServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        Gate::define('view-all-users', function (User $user) {
-            return $user->isAdmin
+        Gate::define('manage-users', function (User $user) {
+            return $user->hasRole('admin')
                 ? AccessResponse::allow()
-                : AccessResponse::denyWithStatus(404);
+                : AccessResponse::deny('Forbidden');
         });
     }
 }

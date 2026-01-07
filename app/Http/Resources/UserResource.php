@@ -15,11 +15,13 @@ class UserResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'id' => $this->id,
-            'name' => $this->name,
-            'email' => $this->email,
-            'created_at' => $this->created_at,
-            'updated_at' => $this->updated_at
-        ];
+        'id' => $this->id,
+        'name' => $this->name,
+        'email' => $this->email,
+        'roles' => $this->getRoleNames(), // returns collection of role names
+        'permissions' => $this->getAllPermissions()->pluck('name'),
+        'created_at' => $this->created_at,
+        'updated_at' => $this->updated_at,
+    ];
     }
 }
