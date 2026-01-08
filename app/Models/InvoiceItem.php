@@ -19,4 +19,5 @@ class InvoiceItem extends Model
     public function getAmountAttribute(){
         return $this->quantity *$this->price;
     }
+
 }

@@ -28,6 +28,7 @@ class PermissionsSeeder extends Seeder
             'create invoices',
             'update invoices',
             'delete invoices',
+            'update status',
             // Users
             'access users',
             'create users',
@@ -61,14 +62,14 @@ class PermissionsSeeder extends Seeder
             'update invoices',
         ]);
 
-        // Assign roles to users (safe)
+        // // Assign roles to users
 
-        if ($user = User::find(1)) {
-            $user->assignRole('admin');
-        }
+        // if ($user = User::find(1)) {
+        //     $user->assignRole('admin');
+        // }
 
-        if ($user = User::find(2)) {
-            $user->assignRole('editor');
-        }
+        // if ($user = User::find(2)) {
+        //     $user->assignRole('editor');
+        // }
     }
 }

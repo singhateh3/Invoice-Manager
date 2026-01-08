@@ -40,5 +40,8 @@ class Invoice extends Model
         return $this->subtotal - $discountAmount + $taxAmount;
     }
 
+    public function status(){
+        return $this->belongsTo(Status::class);
+    }
 
 }

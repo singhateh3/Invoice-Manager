@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\InvoiceStoreRequest;
 use App\Http\Requests\UpdateInvoiceRequest;
 use App\Models\Invoice;
+use App\Models\Status;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Request as FacadesRequest;
@@ -13,13 +14,13 @@ class InvoiceController extends Controller
 {
 
     public function index(){
-        $invoice = Invoice::with('items')->where(
+        $invoice = Invoice::with('items', 'status')->where(
             'user_id', auth()->id())->latest()->paginate(10);
             return response()->json(['invoices'=>$invoice]);
     }
 
     public function store(InvoiceStoreRequest $request)
-{
+    {
     $validated = $request->validated();
 
     $items = $validated['items'];
@@ -36,6 +37,9 @@ class InvoiceController extends Controller
     $tax = $subtotal * ($taxRate / 100);
     $total = $subtotal - $discount + $tax;
 
+    // Get pending status ID
+    $pendingStatusId = Status::where('name', 'pending')->value('id');
+
     $validated = array_merge($validated, [
         'user_id' => auth()->id(),
         'invoice_no' => 'INV-' . now()->timestamp,
@@ -45,6 +49,7 @@ class InvoiceController extends Controller
         'discount' => $discount,
         'tax' => $tax,
         'total' => $total,
+        'status_id'=>  $pendingStatusId,
     ]);
 
     $invoice = DB::transaction(function () use ($validated, $items) {

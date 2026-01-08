@@ -26,7 +26,14 @@ class AuthServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+            $this->registerPolicies();
+
         Gate::define('manage-users', function (User $user) {
+            return $user->hasRole('admin')
+                ? AccessResponse::allow()
+                : AccessResponse::deny('Forbidden');
+        });
+        Gate::define('manage-invoices', function (User $user) {
             return $user->hasRole('admin')
                 ? AccessResponse::allow()
                 : AccessResponse::deny('Forbidden');
